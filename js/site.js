@@ -275,6 +275,7 @@
       const d = document.createElement("dialog");
       d.id = "product-dialog";
       d.className = "product-dialog modal";
+      d.setAttribute("aria-label", "Карточка аромата");
       d.innerHTML = `<div class="modal-panel" id="product-panel"></div>`;
       document.body.appendChild(d);
       d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
@@ -284,6 +285,7 @@
       const d = document.createElement("dialog");
       d.id = "cart-dialog";
       d.className = "drawer";
+      d.setAttribute("aria-label", "Корзина");
       d.innerHTML = `
         <div class="drawer-panel">
           <header class="drawer-head">
@@ -301,6 +303,7 @@
       const d = document.createElement("dialog");
       d.id = "search-dialog";
       d.className = "search-dialog modal";
+      d.setAttribute("aria-label", "Поиск по коллекции");
       d.innerHTML = `
         <div class="search-panel">
           <div class="search-top">
@@ -318,6 +321,7 @@
       const d = document.createElement("dialog");
       d.id = "menu-dialog";
       d.className = "menu-dialog";
+      d.setAttribute("aria-label", "Меню");
       d.innerHTML = `
         <div class="menu-panel">
           <header class="drawer-head">
@@ -344,6 +348,7 @@
       const d = document.createElement("dialog");
       d.id = "checkout-dialog";
       d.className = "checkout-dialog modal";
+      d.setAttribute("aria-label", "Оформление заказа");
       d.innerHTML = `<div class="checkout-panel" id="checkout-panel"></div>`;
       document.body.appendChild(d);
       d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
@@ -369,7 +374,9 @@
 
   function openSearch() {
     const d = $("#search-dialog");
-    show(d, $("#search-input"));
+    const input = $("#search-input");
+    if (input) input.value = "";
+    show(d, input);
     renderSearch("");
   }
 
@@ -470,7 +477,7 @@
           <h2>${esc(name)}, спасибо.</h2>
           <p>Мы соберём ваш заказ в фирменный футляр и отправим подтверждение. Это демонстрация — письмо не придёт, но аромат уже мысленно ваш.</p>
           <p class="success-num">Заказ № ПТ-${String(Math.floor(1000 + Math.random() * 9000))}</p>
-          <button class="btn btn-solid" type="button" data-close-dialog>Вернуться к коллекции</button>
+          <a class="btn btn-solid" href="collection.html">Вернуться к коллекции</a>
         </div>`;
       write(CART_KEY, []);
       paintCounts();
@@ -507,6 +514,7 @@
     if (!p) return;
     const c = collectionOf(p);
     const panel = $("#product-panel");
+    $("#product-dialog").setAttribute("aria-label", p.name + " — " + collectionOf(p).name);
     let volume = 100;
     const priceFor = () => volume === 50 ? p.price50 : p.price100;
     panel.innerHTML = `

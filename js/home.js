@@ -67,7 +67,7 @@
       result.classList.add("is-active");
       $("#quiz-reset").addEventListener("click", () => {
         answers.fill(null);
-        $$(".quiz-opt", card).forEach((b) => b.classList.remove("is-picked"));
+        $$(".quiz-opt", card).forEach((b) => { b.classList.remove("is-picked"); b.setAttribute("aria-pressed", "false"); });
         step = 0;
         result.classList.remove("is-active");
         paint();
@@ -77,7 +77,11 @@
     $$(".quiz-opt", card).forEach((btn) => btn.addEventListener("click", () => {
       const q = Number(btn.dataset.q);
       answers[q] = btn.dataset.v;
-      $$(`.quiz-opt[data-q="${q}"]`, card).forEach((b) => b.classList.toggle("is-picked", b === btn));
+      $$(`.quiz-opt[data-q="${q}"]`, card).forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-picked", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
       if (q < 2) setTimeout(() => { step = q + 1; paint(); }, 240);
       else setTimeout(showResult, 300);
     }));

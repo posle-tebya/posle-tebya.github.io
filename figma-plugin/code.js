@@ -443,7 +443,7 @@ function labelFrame(parent, x, y, w, h, text, color) {
     addRect(mob, 0, 0, 390, 844, "#000000", { opacity: 0.2 });
     oneLine(mob, 20, 22, "ПОСЛЕ ТЕБЯ", { size: 15, font: F.serif, color: C.ivory, ls: 3.4 });
     oneLine(mob, 22, 43, "PARFUMS DE PRÉSENCE", { size: 4.8, color: C.gold3, ls: 1.4 });
-    oneLine(mob, 300, 24, "⌕   ♡   ▫", { size: 9, color: C.ivory, opacity: 0.8 });
+    oneLine(mob, 300, 24, "ПОИСК   ♡", { size: 9, color: C.ivory, opacity: 0.8 });
     hline(mob, 0, 64, 390, C.ivory, 0.12);
 
     label(mob, 20, 96, "PARFUMS DE PRÉSENCE · SAINT-PÉTERSBOURG", { color: C.gold3, size: 5.4 });
@@ -461,7 +461,7 @@ function labelFrame(parent, x, y, w, h, text, color) {
     const mc = addFrame(page, 1980, 2200, 390, 844, C.paper, "07 · Mobile — Коллекция", true);
     addRect(mc, 0, 0, 390, 64, C.ink, { name: "Шапка" });
     oneLine(mc, 20, 22, "ПОСЛЕ ТЕБЯ", { size: 14, font: F.serif, color: C.ivory, ls: 3 });
-    oneLine(mc, 300, 24, "⌕   ♡   ▫", { size: 9, color: C.ivory, opacity: 0.8 });
+    oneLine(mc, 300, 24, "ПОИСК   ♡", { size: 9, color: C.ivory, opacity: 0.8 });
     label(mc, 20, 92, "КОЛЛЕКЦИЯ · 2026", { color: C.gold2, size: 5.4 });
     oneLine(mc, 16, 112, "Двенадцать", { size: 42, font: F.serif, color: C.ink, ls: -0.8 });
     oneLine(mc, 16, 160, "следов", { size: 42, font: F.serifItalic, color: C.gold2, ls: -0.8 });
