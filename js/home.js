@@ -53,7 +53,7 @@
       result.style.setProperty("--bg", p.bottle.bg);
       result.style.setProperty("--glow", p.bottle.glow);
       result.innerHTML = `
-        <div class="quiz-result-visual">${bottleSVG(p, "result-bottle")}</div>
+        <div class="quiz-result-visual">${p.photo ? `<img class="quiz-photo" src="${p.photo}" alt="${PT.esc(p.photoAlt || p.name)}" style="object-position:${p.photoPos || "50% 50%"}">` : bottleSVG(p, "result-bottle")}</div>
         <div>
           <p class="eyebrow">${PT.esc(c.roman)} · ${PT.esc(c.name)}</p>
           <h3>${PT.esc(p.name)}</h3>

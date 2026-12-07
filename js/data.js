@@ -30,6 +30,9 @@ window.PRODUCTS = [
   {
     id: "apres-minuit", name: "Après Minuit", collection: "dym",
     tagline: "Уд, ладан и чёрная роза",
+    photo: "assets/img/photos/apres-minuit.webp",
+    photoPos: "50% 45%",
+    photoAlt: "Тёмный флакон на шерсти",
     family: "Восточный · древесный",
     badge: "Бестселлер",
     notes: { top: ["Шафран", "Чёрный перец"], heart: ["Уд", "Чёрная роза"], base: ["Ладан", "Амбра", "Пачули"] },
@@ -42,6 +45,9 @@ window.PRODUCTS = [
   {
     id: "noir-absolu", name: "Noir Absolu", collection: "dym",
     tagline: "Кожа, табак и ваниль",
+    photo: "assets/img/photos/noir-absolu.webp",
+    photoPos: "55% 50%",
+    photoAlt: "Янтарный флакон на тёмном дереве",
     family: "Кожаный · пряный",
     badge: "Лимитировано · 300",
     notes: { top: ["Коньяк", "Кардамон"], heart: ["Кожа", "Табак"], base: ["Ваниль", "Тонка", "Бензоин"] },
@@ -54,6 +60,9 @@ window.PRODUCTS = [
   {
     id: "eclipse", name: "Éclipse", collection: "dym",
     tagline: "Шафран, уд и дым",
+    photo: "assets/img/photos/eclipse.webp",
+    photoPos: "62% 50%",
+    photoAlt: "Янтарный флакон на светлом фоне",
     family: "Древесный · дымный",
     badge: "Новинка",
     notes: { top: ["Шафран", "Бергамот"], heart: ["Уд", "Дым"], base: ["Ладан", "Ветивер", "Амбра"] },
@@ -66,6 +75,9 @@ window.PRODUCTS = [
   {
     id: "fleur-de-cendre", name: "Fleur de Cendre", collection: "dym",
     tagline: "Пепельная роза и ладан",
+    photo: "assets/img/photos/fleur-de-cendre.webp",
+    photoPos: "30% 55%",
+    photoAlt: "Флакон и сухая роза",
     family: "Цветочный · дымный",
     badge: "",
     notes: { top: ["Роза", "Розовый перец"], heart: ["Ладан", "Пепел"], base: ["Пачули", "Амбра", "Мускус"] },
@@ -78,6 +90,9 @@ window.PRODUCTS = [
   {
     id: "silk-no-2", name: "Silk No. 2", collection: "shelk",
     tagline: "Ирис, пудра и кашемир",
+    photo: "assets/img/photos/silk-no-2.webp",
+    photoPos: "50% 50%",
+    photoAlt: "Розовый флакон на светлом фоне",
     family: "Пудровый · цветочный",
     badge: "Выбор дома",
     notes: { top: ["Ирис", "Мандарин"], heart: ["Пудра", "Пион"], base: ["Кашемировое дерево", "Мускус"] },
@@ -90,6 +105,9 @@ window.PRODUCTS = [
   {
     id: "velours", name: "Velours", collection: "shelk",
     tagline: "Замша, миндаль и ваниль",
+    photo: "assets/img/photos/velours.webp",
+    photoPos: "50% 50%",
+    photoAlt: "Золотая крышка флакона крупным планом",
     family: "Замшевый · гурманский",
     badge: "",
     notes: { top: ["Миндаль", "Бергамот"], heart: ["Замша", "Гелиотроп"], base: ["Ваниль", "Бензоин", "Тонка"] },
@@ -102,6 +120,9 @@ window.PRODUCTS = [
   {
     id: "rose-nue", name: "Rose Nue", collection: "shelk",
     tagline: "Роза, пион и белый мускус",
+    photo: "assets/img/photos/rose-nue.webp",
+    photoPos: "50% 62%",
+    photoAlt: "Розовый флакон среди белых цветов",
     family: "Цветочный · мускусный",
     badge: "",
     notes: { top: ["Розовый перец", "Личи"], heart: ["Роза", "Пион"], base: ["Белый мускус", "Пачули"] },
@@ -114,6 +135,9 @@ window.PRODUCTS = [
   {
     id: "chambre-vide", name: "Chambre Vide", collection: "tishina",
     tagline: "Бумага, мускус и кедр",
+    photo: "assets/img/photos/chambre-vide.webp",
+    photoPos: "50% 50%",
+    photoAlt: "Прозрачный флакон на белом фоне",
     family: "Мускусный · древесный",
     badge: "",
     notes: { top: ["Чёрный перец", "Бергамот"], heart: ["Бумага", "Ирис"], base: ["Белый мускус", "Кедр"] },
@@ -126,6 +150,9 @@ window.PRODUCTS = [
   {
     id: "musc-blanc", name: "Musc Blanc", collection: "tishina",
     tagline: "Белый мускус и хлопок",
+    photo: "assets/img/photos/musc-blanc.webp",
+    photoPos: "28% 50%",
+    photoAlt: "Белый флакон на сером фоне",
     family: "Мускусный · пудровый",
     badge: "",
     notes: { top: ["Хлопок", "Груша"], heart: ["Ирис", "Фиалка"], base: ["Белый мускус", "Кашемир"] },
@@ -138,6 +165,9 @@ window.PRODUCTS = [
   {
     id: "peau-de-papier", name: "Peau de Papier", collection: "tishina",
     tagline: "Пергамент, миндаль и сандал",
+    photo: "assets/img/photos/peau-de-papier.webp",
+    photoPos: "50% 55%",
+    photoAlt: "Флакон и сухие цветы на ткани",
     family: "Тёплый · древесный",
     badge: "",
     notes: { top: ["Миндаль", "Кардамон"], heart: ["Пергамент", "Гелиотроп"], base: ["Сандал", "Тонка", "Мускус"] },
@@ -150,6 +180,9 @@ window.PRODUCTS = [
   {
     id: "sillage", name: "Sillage", collection: "sol",
     tagline: "Бергамот, соль и амбра",
+    photo: "assets/img/photos/sillage.webp",
+    photoPos: "50% 55%",
+    photoAlt: "Голубой флакон и морские звёзды",
     family: "Цитрусовый · амбровый",
     badge: "",
     notes: { top: ["Бергамот", "Лист инжира"], heart: ["Морская соль", "Жасмин"], base: ["Амбра", "Мускус", "Кедр"] },
@@ -162,6 +195,9 @@ window.PRODUCTS = [
   {
     id: "sel-de-peau", name: "Sel de Peau", collection: "sol",
     tagline: "Инжир, соль и сандал",
+    photo: "assets/img/photos/sel-de-peau.webp",
+    photoPos: "60% 50%",
+    photoAlt: "Флакон на сером камне",
     family: "Солёный · древесный",
     badge: "",
     notes: { top: ["Инжир", "Мандарин"], heart: ["Морская соль", "Ирис"], base: ["Сандал", "Амбра", "Ваниль"] },

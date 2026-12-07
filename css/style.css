@@ -248,12 +248,12 @@ em{font-style:italic}
 .product-card:hover .quick-view{opacity:1; transform:translate(-50%,0)}
 .card-badge{
   position:absolute; top:15px; left:15px; z-index:3; padding:7px 10px 6px;
-  border:1px solid rgba(216,189,140,.52); background:rgba(15,12,9,.28); backdrop-filter:blur(4px);
+  border:1px solid rgba(216,189,140,.62); background:rgba(15,12,9,.85); backdrop-filter:blur(6px);
   color:var(--gold-3); font-size:7.5px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
 }
 .fav-btn{
   position:absolute; top:12px; right:12px; z-index:3; width:38px; height:38px; border-radius:50%;
-  border:1px solid rgba(243,236,225,.22); background:rgba(15,12,9,.24); color:var(--ivory);
+  border:1px solid rgba(243,236,225,.34); background:rgba(15,12,9,.54); color:var(--ivory);
   display:grid; place-items:center; transition:background .3s, border-color .3s, color .3s;
 }
 .fav-btn .icon{width:16px; height:16px}
@@ -301,7 +301,7 @@ em{font-style:italic}
 .story-media::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,12,9,.15), rgba(15,12,9,.55))}
 .story-bottle{position:absolute; left:50%; bottom:6%; transform:translateX(-50%); height:78%; z-index:2}
 .story-bottle .bottle-svg{height:100%; width:auto; filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
-.story-caption{position:absolute; left:22px; bottom:18px; z-index:3; font-size:7.5px; letter-spacing:.26em; text-transform:uppercase; color:rgba(243,236,225,.62)}
+.story-caption{position:absolute; left:16px; bottom:14px; z-index:3; font-size:7.5px; letter-spacing:.24em; text-transform:uppercase; color:rgba(243,236,225,.78); background:rgba(10,8,6,.42); padding:7px 9px; backdrop-filter:blur(4px)}
 .story-media .frame{position:absolute; inset:14px; border:1px solid rgba(243,236,225,.18); z-index:3; pointer-events:none}
 .story-copy h2{margin:18px 0 30px}
 .story-copy h2 em{color:var(--gold-2)}
@@ -731,3 +731,98 @@ dialog::backdrop{background:rgba(8,6,4,.72); backdrop-filter:blur(6px)}
   .boutique-copy .btn{white-space:normal; text-align:center; padding:12px 14px; line-height:1.4; font-size:8.5px}
   .boutique .hours{grid-template-columns:1fr}
 }
+
+/* photo hero */
+.hero-frame{
+  position:relative; height:100%; aspect-ratio:4/5; max-width:100%; overflow:hidden;
+  border:1px solid rgba(216,189,140,.34); background:#14110d;
+  box-shadow:0 34px 90px rgba(0,0,0,.48);
+}
+.hero-frame::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(10,8,6,.04) 0%, transparent 38%, rgba(10,8,6,.22) 72%, rgba(10,8,6,.72) 100%)}
+.hero-photo{width:100%; height:100%; object-fit:cover; object-position:50% 45%; filter:saturate(.82) contrast(1.06) brightness(.92)}
+.hero-frame-caption{
+  position:absolute; left:18px; right:18px; bottom:16px; z-index:2;
+  font-size:8px; letter-spacing:.24em; text-transform:uppercase; color:rgba(243,236,225,.74);
+}
+
+/* ---------- real photography ---------- */
+.product-media{background:#14110d}
+.product-media::before{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:var(--glow); opacity:.14; mix-blend-mode:soft-light}
+.product-media::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(10,8,6,.58) 0%, transparent 30%, transparent 66%, rgba(10,8,6,.58) 100%)}
+.bottle-holder.photo-holder{position:absolute; inset:0; display:block; height:100%; width:100%; transition:none}
+.product-photo{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.84) contrast(1.05) brightness(.98); transition:transform 1.15s var(--ease)}
+.product-card:hover .product-photo{transform:scale(1.045)}
+.product-open .quick-view{z-index:3}
+
+/* story photography */
+.story-photo{filter:saturate(.9) contrast(1.04)}
+.story-media::after{background:linear-gradient(180deg, rgba(10,8,6,.06), rgba(10,8,6,.16) 55%, rgba(10,8,6,.74))}
+
+/* photographic collection panels */
+.collections .collection-card{color:var(--ivory); background:#14110d}
+.collection-card .cphoto{position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; opacity:.66; filter:saturate(.78) contrast(1.06) brightness(.95); transition:transform .9s var(--ease), opacity .5s}
+.collection-card::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--c-bg); opacity:.16; mix-blend-mode:soft-light; pointer-events:none}
+.collection-card::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(10,8,6,.64) 0%, rgba(10,8,6,.12) 38%, rgba(10,8,6,.88) 100%); pointer-events:none}
+.collection-card:hover .cphoto{transform:scale(1.045); opacity:.74}
+.collection-card .roman{color:var(--gold-3); opacity:.9}
+.collection-card .cname{color:var(--ivory)}
+.collection-card .cshort{color:rgba(243,236,225,.66); opacity:1}
+.collection-card .cnum{color:rgba(243,236,225,.09)}
+.collection-card .carrow{color:rgba(243,236,225,.8); border-color:rgba(243,236,225,.24)}
+
+/* product modal photography */
+.product-modal-visual{background:#14110d}
+.modal-photo{position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; filter:saturate(.84) contrast(1.05) brightness(.96)}
+.product-modal-visual::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(10,8,6,.66) 0%, rgba(10,8,6,.12) 30%, transparent 58%, rgba(10,8,6,.72) 100%); pointer-events:none}
+.modal-collection,.modal-caption{z-index:2; text-shadow:0 1px 12px rgba(0,0,0,.72)}
+.modal-photo + .modal-caption{z-index:2}
+
+/* cart photography */
+.cart-thumb{position:relative; overflow:hidden}
+.cart-photo{width:100%; height:100%; object-fit:cover; display:block}
+
+/* quiz photography */
+.quiz-result-visual{overflow:hidden}
+.quiz-photo{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.86) contrast(1.04)}
+
+/* sample banner photography */
+.sample-banner{display:flex; align-items:center; min-height:370px; position:relative; overflow:hidden; background:#15110c}
+.sample-banner-bg{position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; object-position:60% 50%; opacity:.58; filter:saturate(.8) contrast(1.06) brightness(.92)}
+.sample-banner::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(15,12,9,.96) 0%, rgba(15,12,9,.78) 46%, rgba(15,12,9,.24) 100%); pointer-events:none}
+.sample-banner-copy{position:relative; z-index:2; max-width:640px}
+.sample-banner-visual{display:none}
+
+.product-card:hover .bottle-holder.photo-holder{transform:none}
+@media (max-width: 900px){
+  .sample-banner{min-height:430px}
+  .sample-banner-bg{object-position:center}
+  .sample-banner::after{background:linear-gradient(180deg, rgba(15,12,9,.9) 0%, rgba(15,12,9,.52) 52%, rgba(15,12,9,.78) 100%)}
+}
+@media (max-width: 620px){
+  .hero-frame{width:100%; height:100%; aspect-ratio:auto}
+  .sample-banner{min-height:450px}
+  .sample-banner-copy{padding:28px 22px}
+}
+
+/* sample banner split layout */
+.sample-banner{display:grid; grid-template-columns:1.25fr .75fr; align-items:stretch; min-height:370px}
+.sample-banner::after{display:none}
+.sample-banner-bg{display:none}
+.sample-banner-visual{display:block; position:relative; overflow:hidden; min-height:370px}
+.sample-banner-visual img{width:100%; height:100%; object-fit:cover; object-position:50% 38%; opacity:.92; filter:saturate(.82) contrast(1.05) brightness(.92); display:block}
+.sample-banner-visual::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, #15110c 0%, rgba(21,17,12,.25) 45%, transparent 80%)}
+@media (max-width: 900px){
+  .sample-banner{grid-template-columns:1fr; min-height:0}
+  .sample-banner-visual{order:-1; min-height:0; height:230px}
+  .sample-banner-visual::after{background:linear-gradient(180deg, transparent 45%, #15110c 100%)}
+  .sample-banner-copy{padding:30px 28px}
+}
+@media (max-width: 620px){
+  .sample-banner-visual{height:200px}
+  .sample-banner-copy{padding:24px 20px}
+}
+
+.credit-list{list-style:none; padding:0; margin:0 0 30px}
+.credit-list li{padding:10px 0; border-bottom:1px solid var(--line); font-size:11px; line-height:1.6; color:#5d554a}
+.credit-list a{border-bottom:1px solid var(--line-gold)}
+.credit-list a:hover{color:var(--gold-2)}

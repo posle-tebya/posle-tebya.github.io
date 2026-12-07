@@ -245,7 +245,7 @@
       <svg class="icon"><use href="#i-heart"/></svg>
     </button>
     <button class="product-open" type="button" data-open-product="${p.id}" aria-label="Открыть аромат ${esc(p.name)}">
-      <span class="bottle-holder">${bottleSVG(p, "card-bottle")}</span>
+      <span class="bottle-holder photo-holder">${p.photo ? `<img class="product-photo" src="${p.photo}" alt="${esc(p.photoAlt || p.name)}" loading="lazy" style="object-position:${p.photoPos || "50% 50%"}">` : bottleSVG(p, "card-bottle")}</span>
       <span class="quick-view">Быстрый просмотр <svg class="icon"><use href="#i-arrow"/></svg></span>
     </button>
   </div>
@@ -405,7 +405,7 @@
       const vol = i.volume === 2 ? "Пробник 2 мл" : `${i.volume} мл`;
       return `
         <div class="cart-item">
-          <div class="cart-thumb" style="--bg:${p.bottle.bg};--glow:${p.bottle.glow}">${bottleSVG(p, "mini-bottle")}</div>
+          <div class="cart-thumb" style="--bg:${p.bottle.bg};--glow:${p.bottle.glow}">${p.photo ? `<img class="cart-photo" src="${p.photo}" alt="" style="object-position:${p.photoPos || "50% 50%"}">` : bottleSVG(p, "mini-bottle")}</div>
           <div class="cart-item-main">
             <div class="cart-item-top">
               <h3>${esc(p.name)}</h3>
@@ -522,7 +522,7 @@
       <div class="product-modal-grid">
         <div class="product-modal-visual" style="--bg:${p.bottle.bg};--glow:${p.bottle.glow}">
           <span class="modal-collection">${esc(c.roman)} · ${esc(c.name)}</span>
-          ${bottleSVG(p, "modal-bottle")}
+          ${p.photo ? `<img class="modal-photo" src="${p.photo}" alt="${esc(p.photoAlt || p.name)}" style="object-position:${p.photoPos || "50% 50%"}">` : bottleSVG(p, "modal-bottle")}
           <span class="modal-caption">${esc(p.name)} · Extrait de Parfum</span>
         </div>
         <div class="product-modal-copy">
