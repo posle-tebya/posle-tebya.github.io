@@ -66,7 +66,13 @@ function decodeBase64(base64) {
 
 const IMG_CACHE = {};
 function photoHash(key) {
-  if (!IMG_CACHE[key]) IMG_CACHE[key] = figma.createImage(decodeBase64(IMG[key])).hash;
+  if (!IMG_CACHE[key]) {
+    try {
+      IMG_CACHE[key] = figma.createImage(decodeBase64(IMG[key])).hash;
+    } catch (e) {
+      throw new Error("Не удалось встроить фото «" + key + "»: " + (e && e.message ? e.message : e));
+    }
+  }
   return IMG_CACHE[key];
 }
 function addPhoto(parent, x, y, w, h, key, opacity, name) {
@@ -259,18 +265,20 @@ function labelFrame(parent, x, y, w, h, text, color) {
     F.serif = await loadDisplay("Regular", [{ family: "Times New Roman", style: "Regular" }]);
     F.serifItalic = await loadDisplay("Italic", [{ family: "Times New Roman", style: "Italic" }, { family: "Inter", style: "Italic" }]);
 
-    let page = figma.root.children.find(function (p) { return p.type === "PAGE" && p.name === "ПОСЛЕ ТЕБЯ · макет"; });
-    if (page) {
-      let n = 2;
-      while (figma.root.children.some(function (p) { return p.type === "PAGE" && p.name === "ПОСЛЕ ТЕБЯ · макет " + n; })) n++;
-      page = figma.createPage();
-      page.name = "ПОСЛЕ ТЕБЯ · макет " + n;
-    } else {
+    let page = figma.currentPage;
+    try {
       page = figma.createPage();
       page.name = "ПОСЛЕ ТЕБЯ · макет";
+      if (typeof figma.setCurrentPageAsync === "function") await figma.setCurrentPageAsync(page);
+    } catch (e) {
+      page = figma.currentPage;
     }
-    try { if (figma.setCurrentPageAsync) await figma.setCurrentPageAsync(page); } catch (e) {}
-    const smoke = figma.createImage(decodeBase64(SMOKE_B64));
+    let smoke;
+    try {
+      smoke = figma.createImage(decodeBase64(SMOKE_B64));
+    } catch (e) {
+      throw new Error("Не удалось встроить дым: " + (e && e.message ? e.message : e));
+    }
 
     /* ================= COVER ================= */
     const cover = addFrame(page, 0, 0, 1600, 1000, C.ink, "00 · Обложка", true);
@@ -570,7 +578,27 @@ function labelFrame(parent, x, y, w, h, text, color) {
     figma.notify("Готово: 9 фреймов с фотографиями на странице «" + page.name + "»");
     figma.closePlugin();
   } catch (e) {
-    figma.notify("Ошибка плагина: " + (e && e.message ? e.message : e), { error: true, timeout: 12000 });
+    const msg = e && e.message ? e.message : String(e);
+    try {
+      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+      const errFrame = figma.createFrame();
+      errFrame.name = "ОШИБКА ПЛАГИНА — текст для диагностики";
+      errFrame.resize(760, 300);
+      errFrame.fills = [paint("#F3ECE1")];
+      figma.currentPage.appendChild(errFrame);
+      errFrame.x = 0; errFrame.y = 0;
+      const errText = figma.createText();
+      errText.fontName = { family: "Inter", style: "Regular" };
+      errText.fontSize = 13;
+      errText.fills = [paint("#8A1C1C")];
+      errText.characters = "Ошибка плагина:\n" + msg + "\n\n" + (e && e.stack ? e.stack : "");
+      errText.textAutoResize = "HEIGHT";
+      errText.resize(720, 20);
+      errFrame.appendChild(errText);
+      errText.x = 20; errText.y = 20;
+      figma.viewport.scrollAndZoomIntoView([errFrame]);
+    } catch (e2) {}
+    figma.notify("Ошибка плагина: " + msg, { error: true, timeout: 15000 });
     figma.closePlugin();
   }
 })();
