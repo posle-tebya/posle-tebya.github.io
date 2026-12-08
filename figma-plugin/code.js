@@ -56,9 +56,17 @@ function addRect(parent, x, y, w, h, fill, opts) {
   }
   return r;
 }
+function decodeBase64(base64) {
+  if (typeof figma.base64Decode === "function") return figma.base64Decode(base64);
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
 const IMG_CACHE = {};
 function photoHash(key) {
-  if (!IMG_CACHE[key]) IMG_CACHE[key] = figma.createImage(figma.base64Decode(IMG[key])).hash;
+  if (!IMG_CACHE[key]) IMG_CACHE[key] = figma.createImage(decodeBase64(IMG[key])).hash;
   return IMG_CACHE[key];
 }
 function addPhoto(parent, x, y, w, h, key, opacity, name) {
@@ -262,7 +270,7 @@ function labelFrame(parent, x, y, w, h, text, color) {
       page.name = "ПОСЛЕ ТЕБЯ · макет";
     }
     try { if (figma.setCurrentPageAsync) await figma.setCurrentPageAsync(page); } catch (e) {}
-    const smoke = figma.createImage(figma.base64Decode(SMOKE_B64));
+    const smoke = figma.createImage(decodeBase64(SMOKE_B64));
 
     /* ================= COVER ================= */
     const cover = addFrame(page, 0, 0, 1600, 1000, C.ink, "00 · Обложка", true);
